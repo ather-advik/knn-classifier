@@ -2,8 +2,6 @@
 
 Classify a vector with deterministic k-nearest-neighbor voting and stable tie breaking.
 
-Category: AI. 
-
 ## Run
 
 `python -m unittest discover -s tests -v`
