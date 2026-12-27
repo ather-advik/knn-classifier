@@ -1,16 +1,26 @@
 # knn-classifier
 
-Classify a vector with deterministic k-nearest-neighbor voting and stable tie breaking.
+Classify a numeric feature vector with Euclidean k-nearest-neighbor voting and deterministic tie breaking.
 
-## Run
+## Python API
 
-`python -m unittest discover -s tests -v`
+```python
+from knn_classifier import solve
+label = solve(train_rows, labels, query, k)
+```
 
-From the repository root in PowerShell, run:
+`train_rows` is a list of equal-length numeric vectors; `labels` contains one label per row; `query` has the same feature count; and `k` selects the nearest neighbors. The predicted label is returned. Equal vote counts are resolved by the label’s string form.
+
+```python
+from knn_classifier import solve
+print(solve([[0, 0], [1, 1], [5, 5]], ["near", "near", "far"], [0.2, 0.2], 3))  # near
+```
+
+The implementation does not scale features or choose `k`; prepare the data and select those settings for your use case.
+
+## Tests
 
 ```powershell
 $env:PYTHONPATH = "src"
 py -m unittest discover -s tests -v
 ```
-
-Import the project-specific `solve` function from the package named in its source folder. The test file contains the verified reference input and expected result.
