@@ -2,7 +2,7 @@
 
 Classify a vector with deterministic k-nearest-neighbor voting and stable tie breaking.
 
-Category: AI. Experimental educational software; AI assistance was used.
+Category: AI. 
 
 ## Run
 
